@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription Projet - 1ère Année et 2eme Année</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+</head>
+      
+<header> <div class="header">
+    <div class="form-wrapper">
+
+                   <form id="monFormulaire" class="styled-form">
+                <div class="form-header"> <center>
+                    <i class="fas fa-user-graduate fa-3x" style="color: #2e48cc;"></i>
+                    <h2>Rejoindre le Projet ACASTU</h2>
+                    <h4><p style="color: #ffffff;">Plateforme culturelle universitaire dédiée aux arts, à la créativité et à l’expression étudiante <br>
+ Ateliers • Événements • Talents • Communauté</p></h4>
+                    <p style="color: #ffffff; font-size: 0.9rem;">Date limite : Dimanche 23h00</p></center>
+                </div>
+            </div>
+            </header>
+            
+<body> <div class="body-wrapper">
+                 <fieldset class="Form"> 
+            <legend><strong class="legend-title">1</strong> <strong>Informations personnels</strong></legend>
+            <p>
+                <div class="form-group">
+                 <label for="nom"><i class="fas fa-user"></i> Nom complet</label>
+                    <input type="text" id="nom" name="nom" placeholder="Ex: Jean Dupont" pattern="^[A-Za-zÀ-ÿ\s\-]+$" title="Le nom ne doit contenir que des lettres." required>
+                </div>
+            </p>
+             <p>       
+                <div class="two-cols">
+                     <div class="form-group">
+                       <label for="tel"><i class="fas fa-phone"></i> Téléphone</label>
+                        <input type="tel" id="tel" name="tel" placeholder="Ex: 0102030405" pattern="[0-9]+" title="Uniquement des chiffres." required>
+                    </div>
+                </p>
+                
+                     <div class="form-group">
+                      <label for="email"><i class="fas fa-envelope"></i> E-mail</label>
+                        <input type="email" id="email" name="email" placeholder="nom@exemple.com" required>
+                    </div>
+                </div>
+            
+</fieldset> 
+<br>
+<fieldset class="Form">
+    <legend><strong> <strong class="legend-title"> 2 </strong>Pacours & compétences</strong></legend>
+                
+                 <p>
+                <div class="form-group">
+                    <label for="filiere"><i class="fas fa-graduation-cap"></i> Votre Filière</label>
+                    <select name="filiere" id="filiere" required>
+                        <option value="" disabled selected>Dans quelle filière êtes-vous ?</option>
+                        <option value="IG1">IG1 </option>
+                        <option value="IG2">IG2</option>
+                    </select>
+                </div></p>
+
+                
+                 <p>
+                <div class="form-group">
+                <label for="specialite"><i class="fas fa-star"></i> Votre Spécialité principale</label>
+                    <select name="specialite" id="specialite" required>
+                        <option value="" disabled selected>Quelle est votre force ?</option>
+                        <option value="Front-end"> Développeur Front-end</option>
+                        <option value="Back-end"> Développeur Back-end</option>
+                        <option value="Fullstack"> Développeur Fullstack</option>
+                    </select>
+                </div></p>
+<p>
+                <div class="two-cols">
+                    <div class="form-group">
+                      <label for="frontend"><i class="fab fa-html5"></i> Front-end</label>
+                        <select name="frontend" id="frontend" required>
+                            <option value="" disabled selected>Choisir...</option>
+                            <option value="Débutant">Débutant (Apprentissage)</option>
+                            <option value="HTML/CSS">HTML / CSS</option>
+                            <option value="JavaScript">JavaScript</option>
+                             <option value="VueJs">VueJs</option> 
+                            <option value="ReactJs">ReactJs</option> 
+                            <option value="Angular">Angular</option>
+                            <option value="Angular">NoCode</option>
+                             <option value="JavaScript">Autres</option>
+                        </select>
+                    </div>
+</p>
+                    <div class="form-group">
+                       <label for="backend"><i class="fas fa-database"></i> Back-end</label>
+                        <select name="backend" id="backend" required>
+                            <option value="" disabled selected>Choisir...</option>
+                            <option value="Débutant">Débutant (Apprentissage)</option>
+                            <option value="PHP">PHP / MySQL</option>
+                            <option value="Python">Python</option>
+                            <option value="Algorithme">Logique / Algo</option>
+                             <option value="JavaScript">Autres</option>
+                        </select>
+                    </div>
+                </div>
+</fieldset>
+<br>
+<fieldset class="Form">
+    <legend><strong class="legend-title"> 3</strong> <strong> Engagement</strong></legend>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="engagement" name="engagement" required>
+                    <label for="engagement">Je m'engage à participer activement au projet.</label>
+                </div>
+</fieldset>
+<br>
+             <center>  <button type="submit" class="submit-btn" id="submitBtn">
+                    <i class="fas fa-paper-plane"></i> Enregistrer mon profil
+                </button></center> 
+            </form>
+        
+    </div>
+
+    <script>
+        const form = document.getElementById('monFormulaire');
+        
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const btn = document.getElementById('submitBtn');
+                const originalText = btn.innerHTML;
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Envoi en cours...';
+
+                const formData = new FormData(this);
+
+              
+                fetch(' traitementdeuxiemmeanne.php ', { 
+                    method: 'POST', 
+                    body: formData 
+                })
+                .then(response => response.json())
+                .then(data => {
+                    btn.disabled = false;
+                    btn.innerHTML = originalText;
+
+                    if (data.status === 'success') {
+                        Swal.fire({ 
+                            icon: 'success', 
+                            title: 'Félicitations !', 
+                            text: data.message, 
+                            confirmButtonColor: '#2ecc71' 
+                        });
+                        form.reset();
+                    } else {
+                        Swal.fire({ 
+                            icon: 'error', 
+                            title: 'Oups...', 
+                            text: data.message, 
+                            confirmButtonColor: '#e74c3c' 
+                        });
+                    }
+                })
+                .catch(() => {
+                    btn.disabled = false;
+                    btn.innerHTML = originalText;
+                    Swal.fire({ 
+                        icon: 'error', 
+                        title: 'Erreur réseau', 
+                        text: 'Impossible de contacter le serveur.' 
+                    });
+                });
+            });
+        }
+    </script>
+    </div>
+</body>
+<footer>
+     <p> <strong>
+    © 2026 — Université Catholique de l’Afrique de l’Ouest (UCAO) <br>
+    Service des Activités Culturelles <br>
+     Campus UCAO • culture@ucao.edu •  +229 XX XX XX XX</strong>
+  </p>
+</footer>
+</html>
